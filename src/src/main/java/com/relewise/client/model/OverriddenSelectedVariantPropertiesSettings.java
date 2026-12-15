@@ -27,6 +27,10 @@ public class OverriddenSelectedVariantPropertiesSettings
     public String[] specificationKeys;
     /** When set, overrides whether <code>UserEngagement</code> should be populated when results are mapped. */
     public @Nullable Boolean userEngagement;
+    /** Include purchase information for this variant for the current company and its parent. Setting this to <code>true</code> on a dataset without company variant purchase tracking enabled results in a validation error. Contact Relewise to enable this B2B feature for your dataset. */
+    public @Nullable Boolean purchasedByUserCompanyInfo;
+    /** Include the current user's purchase information for this variant. */
+    public @Nullable Boolean purchasedByUserInfo;
     public static OverriddenSelectedVariantPropertiesSettings create()
     {
         return new OverriddenSelectedVariantPropertiesSettings();
@@ -66,6 +70,16 @@ public class OverriddenSelectedVariantPropertiesSettings
     public @Nullable Boolean getUserEngagement()
     {
         return this.userEngagement;
+    }
+    /** Include purchase information for this variant for the current company and its parent. Setting this to <code>true</code> on a dataset without company variant purchase tracking enabled results in a validation error. Contact Relewise to enable this B2B feature for your dataset. */
+    public @Nullable Boolean getPurchasedByUserCompanyInfo()
+    {
+        return this.purchasedByUserCompanyInfo;
+    }
+    /** Include the current user's purchase information for this variant. */
+    public @Nullable Boolean getPurchasedByUserInfo()
+    {
+        return this.purchasedByUserInfo;
     }
     public OverriddenSelectedVariantPropertiesSettings setDisplayName(@Nullable Boolean displayName)
     {
@@ -134,6 +148,18 @@ public class OverriddenSelectedVariantPropertiesSettings
     public OverriddenSelectedVariantPropertiesSettings setUserEngagement(@Nullable Boolean userEngagement)
     {
         this.userEngagement = userEngagement;
+        return this;
+    }
+    /** Include purchase information for this variant for the current company and its parent. Setting this to <code>true</code> on a dataset without company variant purchase tracking enabled results in a validation error. Contact Relewise to enable this B2B feature for your dataset. */
+    public OverriddenSelectedVariantPropertiesSettings setPurchasedByUserCompanyInfo(@Nullable Boolean purchasedByUserCompanyInfo)
+    {
+        this.purchasedByUserCompanyInfo = purchasedByUserCompanyInfo;
+        return this;
+    }
+    /** Include the current user's purchase information for this variant. */
+    public OverriddenSelectedVariantPropertiesSettings setPurchasedByUserInfo(@Nullable Boolean purchasedByUserInfo)
+    {
+        this.purchasedByUserInfo = purchasedByUserInfo;
         return this;
     }
 }

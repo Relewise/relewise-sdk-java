@@ -27,8 +27,10 @@ public class ProductRecentlyPurchasedByUserCompanyFilter extends Filter implemen
     public String $type = "Relewise.Client.Requests.Filters.ProductRecentlyPurchasedByUserCompanyFilter, Relewise.Client";
     /** The time from which a <code>Product</code> should have been bought by any of the companies to be included by the filter. */
     public @Nullable OffsetDateTime sinceUtc;
-    /** The time in minutes from which a <code>Product</code> should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     public @Nullable Integer sinceMinutesAgo;
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    public Boolean matchByVariant;
     public static ProductRecentlyPurchasedByUserCompanyFilter create(OffsetDateTime sinceUtc)
     {
         return new ProductRecentlyPurchasedByUserCompanyFilter(sinceUtc);
@@ -66,10 +68,15 @@ public class ProductRecentlyPurchasedByUserCompanyFilter extends Filter implemen
     {
         return this.sinceUtc;
     }
-    /** The time in minutes from which a <code>Product</code> should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     public @Nullable Integer getSinceMinutesAgo()
     {
         return this.sinceMinutesAgo;
+    }
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    public Boolean getMatchByVariant()
+    {
+        return this.matchByVariant;
     }
     /** The time from which a <code>Product</code> should have been bought by any of the companies to be included by the filter. */
     public ProductRecentlyPurchasedByUserCompanyFilter setSinceUtc(@Nullable OffsetDateTime sinceUtc)
@@ -77,10 +84,16 @@ public class ProductRecentlyPurchasedByUserCompanyFilter extends Filter implemen
         this.sinceUtc = sinceUtc;
         return this;
     }
-    /** The time in minutes from which a <code>Product</code> should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     public ProductRecentlyPurchasedByUserCompanyFilter setSinceMinutesAgo(@Nullable Integer sinceMinutesAgo)
     {
         this.sinceMinutesAgo = sinceMinutesAgo;
+        return this;
+    }
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    public ProductRecentlyPurchasedByUserCompanyFilter setMatchByVariant(Boolean matchByVariant)
+    {
+        this.matchByVariant = matchByVariant;
         return this;
     }
     @Override
