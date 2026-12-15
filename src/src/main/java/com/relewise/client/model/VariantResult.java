@@ -28,6 +28,10 @@ public class VariantResult
     public @Nullable Double salesPrice;
     /** Contains engagement signals recorded for the current user on this variant. Populated when requested via <code>UserEngagement</code>. */
     public @Nullable ProductEngagementData userEngagement;
+    /** Purchase information for this variant when requested and the current company or its parent has purchased it. */
+    public @Nullable VariantCompanyPurchaseInfo purchasedByUserCompany;
+    /** Purchase information for this variant and the current user, when requested and known. */
+    public @Nullable VariantPurchaseInfo purchasedByUser;
     public static VariantResult create(String variantId, Integer rank)
     {
         return new VariantResult(variantId, rank);
@@ -76,6 +80,16 @@ public class VariantResult
     public @Nullable ProductEngagementData getUserEngagement()
     {
         return this.userEngagement;
+    }
+    /** Purchase information for this variant when requested and the current company or its parent has purchased it. */
+    public @Nullable VariantCompanyPurchaseInfo getPurchasedByUserCompany()
+    {
+        return this.purchasedByUserCompany;
+    }
+    /** Purchase information for this variant and the current user, when requested and known. */
+    public @Nullable VariantPurchaseInfo getPurchasedByUser()
+    {
+        return this.purchasedByUser;
     }
     public VariantResult setVariantId(String variantId)
     {
@@ -153,6 +167,18 @@ public class VariantResult
     public VariantResult setUserEngagement(@Nullable ProductEngagementData userEngagement)
     {
         this.userEngagement = userEngagement;
+        return this;
+    }
+    /** Purchase information for this variant when requested and the current company or its parent has purchased it. */
+    public VariantResult setPurchasedByUserCompany(@Nullable VariantCompanyPurchaseInfo purchasedByUserCompany)
+    {
+        this.purchasedByUserCompany = purchasedByUserCompany;
+        return this;
+    }
+    /** Purchase information for this variant and the current user, when requested and known. */
+    public VariantResult setPurchasedByUser(@Nullable VariantPurchaseInfo purchasedByUser)
+    {
+        this.purchasedByUser = purchasedByUser;
         return this;
     }
 }
